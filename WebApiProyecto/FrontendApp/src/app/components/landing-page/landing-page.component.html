@@ -1,0 +1,61 @@
+<app-header></app-header>
+
+<section class="container mb-5">
+	<div *ngIf="loading" class="text-center py-5">
+		<div class="spinner-border text-primary" role="status" aria-label="Cargando coches destacados">
+			<span class="sr-only">Cargando...</span>
+		</div>
+	</div>
+	<div *ngIf="error" class="alert alert-danger text-center" role="alert">{{ error }}</div>
+	<div *ngIf="!loading && !error && featuredCars.length > 0">
+		<div id="featuredCarsCarousel" class="carousel slide" data-ride="carousel">
+			<div class="carousel-inner">
+				<div class="carousel-item active">
+					<div class="row justify-content-center align-items-center">
+						<div class="col-md-7">
+							<div class="card shadow-lg border-0 mb-4">
+								<div class="card-body text-center">
+									<ng-container *ngIf="featuredCars.length > 0">
+										<h4 class="card-title mb-2">{{ featuredCars[currentIndex].brand }} <span class="badge badge-secondary">{{ featuredCars[currentIndex].model }}</span></h4>
+										<div class="mb-3">
+											<span class="align-middle mr-2">Color:</span>
+											<span class="d-inline-block rounded-circle border" [ngStyle]="{width: '32px', height: '32px', background: getColorCss(featuredCars[currentIndex].color), borderColor: '#333'}" [attr.aria-label]="'Color ' + featuredCars[currentIndex].color" title="{{ featuredCars[currentIndex].color }}"></span>
+										</div>
+										<div class="row mb-2">
+											<div class="col-6 text-left">
+												<span class="font-weight-bold">Potencia:</span> {{ featuredCars[currentIndex].horsePower }} CV
+											</div>
+											<div class="col-6 text-right">
+												<span class="font-weight-bold">Año:</span> {{ featuredCars[currentIndex].year }}
+											</div>
+										</div>
+										<div class="mb-2">
+											<span class="font-weight-bold">Precio:</span>
+											<span class="text-success h5">{{ featuredCars[currentIndex].price | currency:'EUR' }}</span>
+										</div>
+									</ng-container>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+			<button class="carousel-control-prev" type="button" (click)="prevCar()">
+				<span class="carousel-control-prev-icon" aria-hidden="true"></span>
+				<span class="sr-only">Anterior</span>
+			</button>
+			<button class="carousel-control-next" type="button" (click)="nextCar()">
+				<span class="carousel-control-next-icon" aria-hidden="true"></span>
+				<span class="sr-only">Siguiente</span>
+			</button>
+		</div>
+		</div>
+			<div class="text-center mt-4">
+				<a routerLink="/cars" class="btn btn-lg btn-primary px-5" aria-label="Ver todos los coches">
+					<i class="fas fa-car mr-2"></i> Ver todos los coches
+				</a>
+			</div>
+
+</section>
+
+<app-footer></app-footer>

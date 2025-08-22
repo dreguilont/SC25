@@ -1,0 +1,29 @@
+<app-header></app-header>
+<div class="container py-4">
+  <div class="card shadow-lg w-100" style="max-width:900px; margin:auto;">
+    <div class="card-body">
+      <h2 class="card-title text-center mb-4">{{ car?.brand }} {{ car?.model }}</h2>
+      <div class="row">
+        <div class="col-md-6 mb-3">
+          <ul class="list-group list-group-flush">
+            <li class="list-group-item"><strong>Color:</strong> <span class="align-middle mr-2">{{ car?.color }}</span>
+              <span class="d-inline-block rounded-circle border ml-2" [ngStyle]="{width: '32px', height: '32px', background: getColorCss(car?.color), borderColor: '#333'}" [attr.aria-label]="'Color ' + car?.color" title="{{ car?.color }}"></span>
+            </li>
+            <li class="list-group-item"><strong>Potencia:</strong> {{ car?.horsePower }} CV</li>
+            <li class="list-group-item"><strong>Año:</strong> {{ car?.year }}</li>
+            <li class="list-group-item"><strong>Precio:</strong> <span class="text-success">{{ car?.price | currency:'EUR' }}</span></li>
+            <li class="list-group-item"><strong>Matrícula:</strong> {{ car?.licensePlate }}</li>
+          </ul>
+        </div>
+        <div class="col-md-6 mb-3">
+          <ul class="list-group list-group-flush">
+            <li class="list-group-item"><strong>Puestas:</strong> {{ car?.doors }}</li>
+            <li class="list-group-item"><strong>Plazas:</strong> {{ car?.seats }}</li>
+            <li class="list-group-item"><strong>ID:</strong> {{ car?.id }}</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<app-footer></app-footer>

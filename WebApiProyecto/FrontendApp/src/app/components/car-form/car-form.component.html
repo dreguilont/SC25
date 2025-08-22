@@ -1,0 +1,55 @@
+<app-header></app-header>
+
+<div class="container py-5">
+	<h2 class="mb-4 text-center">{{ isEdit ? 'Editar coche' : 'Añadir coche' }}</h2>
+	<form [formGroup]="carForm" (ngSubmit)="onSubmit()" class="mx-auto" style="max-width:600px;">
+		<div class="form-group mb-3">
+			<label for="brand">Marca</label>
+			<input id="brand" type="text" class="form-control" formControlName="brand" required>
+		</div>
+		<div class="form-group mb-3">
+			<label for="model">Modelo</label>
+			<input id="model" type="text" class="form-control" formControlName="model" required>
+		</div>
+		<div class="form-group mb-3">
+			<label for="color">Color</label>
+			<input id="color" type="text" class="form-control" formControlName="color" required>
+		</div>
+		<div class="form-row mb-3">
+			<div class="col">
+				<label for="horsePower">Potencia (CV)</label>
+				<input id="horsePower" type="number" class="form-control" formControlName="horsePower" min="1" required>
+			</div>
+			<div class="col">
+				<label for="doors">Puertas</label>
+				<input id="doors" type="number" class="form-control" formControlName="doors" min="2" max="5" required>
+			</div>
+			<div class="col">
+				<label for="seats">Plazas</label>
+				<input id="seats" type="number" class="form-control" formControlName="seats" min="2" max="9" required>
+			</div>
+		</div>
+		<div class="form-row mb-3">
+			<div class="col">
+				<label for="year">Año</label>
+				<input id="year" type="number" class="form-control" formControlName="year" min="1900" max="2100" required>
+			</div>
+			<div class="col">
+				<label for="price">Precio (€)</label>
+				<input id="price" type="number" class="form-control" formControlName="price" min="0" required>
+			</div>
+		</div>
+		<div class="form-group mb-3">
+			<label for="licensePlate">Matrícula</label>
+			<input id="licensePlate" type="text" class="form-control" formControlName="licensePlate" required>
+		</div>
+		<div *ngIf="error" class="alert alert-danger text-center" role="alert">{{ error }}</div>
+		<div class="text-center">
+			<button type="submit" class="btn btn-primary px-5" [disabled]="carForm.invalid || loading">
+				{{ isEdit ? 'Guardar cambios' : 'Crear coche' }}
+			</button>
+		</div>
+	</form>
+</div>
+
+<app-footer></app-footer>

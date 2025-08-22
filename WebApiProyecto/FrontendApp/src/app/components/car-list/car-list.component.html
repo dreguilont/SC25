@@ -1,0 +1,86 @@
+<app-header style="width:100%"></app-header>
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary w-100">
+  <div class="container">
+    <a class="navbar-brand" href="#">CompramosTuCoche.es</a>
+    <!-- Puedes añadir enlaces aquí si lo necesitas -->
+  </div>
+</nav>
+<div class="container py-4" style="max-width:1200px;">
+  <h2 class="mb-4">Listado de coches</h2>
+  <!-- Filtros -->
+  <form class="row mb-3" (ngSubmit)="onFilterChange()">
+    <div class="col-md-2 mb-2">
+      <input type="text" class="form-control" placeholder="Marca" [(ngModel)]="brand" name="brand" aria-label="Filtrar por marca">
+    </div>
+    <div class="col-md-2 mb-2">
+      <input type="text" class="form-control" placeholder="Color" [(ngModel)]="color" name="color" aria-label="Filtrar por color">
+    </div>
+    <div class="col-md-2 mb-2">
+      <input type="number" class="form-control" placeholder="Potencia mínima" [(ngModel)]="horsePower" name="horsePower" aria-label="Filtrar por potencia mínima">
+    </div>
+    <div class="col-md-2 mb-2">
+      <input type="number" class="form-control" placeholder="Año" [(ngModel)]="year" name="year" aria-label="Filtrar por año">
+    </div>
+    <div class="col-md-2 mb-2">
+      <input type="number" class="form-control" placeholder="Precio mínimo" [(ngModel)]="minPrice" name="minPrice" aria-label="Filtrar por precio mínimo">
+    </div>
+    <div class="col-md-2 mb-2">
+      <input type="number" class="form-control" placeholder="Precio máximo" [(ngModel)]="maxPrice" name="maxPrice" aria-label="Filtrar por precio máximo">
+    </div>
+    <div class="col-12 text-right d-flex justify-content-between align-items-center">
+      <div>
+        <label for="pageSizeSelect" class="mr-2">Resultados por página:</label>
+        <select id="pageSizeSelect" class="form-control d-inline-block w-auto" [(ngModel)]="pageSize" name="pageSize" (change)="onPageSizeChange(pageSize)">
+          <option *ngFor="let size of pageSizeOptions" [value]="size">{{ size }}</option>
+        </select>
+      </div>
+      <button type="submit" class="btn btn-primary">Filtrar</button>
+    </div>
+  </form>
+  <!-- Listado de coches -->
+  <div class="row" *ngIf="!loading && !error && cars.length > 0">
+    <div *ngFor="let car of cars" class="col-md-4 mb-4">
+      <div class="card h-100 shadow-sm">
+        <div class="card-body">
+          <h5 class="card-title">{{ car.brand }} <span class="badge badge-secondary">{{ car.model }}</span></h5>
+          <div class="mb-2">
+            <span class="align-middle mr-2">Color:</span>
+            <span class="d-inline-block rounded-circle border" [ngStyle]="{width: '24px', height: '24px', background: getColorCss(car.color), borderColor: '#333'}" [attr.aria-label]="'Color ' + car.color" title="{{ car.color }}"></span>
+          </div>
+          <div class="mb-2"><span class="font-weight-bold">Potencia:</span> {{ car.horsePower }} CV</div>
+          <div class="mb-2"><span class="font-weight-bold">Año:</span> {{ car.year }}</div>
+          <div class="mb-2"><span class="font-weight-bold">Precio:</span> <span class="text-success">{{ car.price | currency:'EUR' }}</span></div>
+          <div class="d-flex justify-content-between mt-3">
+            <a [routerLink]="['/cars', car.id]" class="btn btn-outline-info btn-sm" aria-label="Ver detalle">Detalle</a>
+            <a [routerLink]="['/cars', car.id, 'edit']" class="btn btn-outline-warning btn-sm" aria-label="Editar coche">Editar</a>
+            <button class="btn btn-outline-danger btn-sm" aria-label="Borrar coche">Borrar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- Paginación -->
+  <nav *ngIf="total > pageSize" aria-label="Paginación de coches">
+    <ul class="pagination justify-content-center">
+      <li class="page-item" [class.disabled]="page === 1">
+        <button class="page-link" (click)="onPageChange(page - 1)" [disabled]="page === 1" aria-label="Anterior">&laquo;</button>
+      </li>
+      <li class="page-item" *ngFor="let p of pages" [class.active]="page === p">
+        <button class="page-link" (click)="onPageChange(p)">{{ p }}</button>
+      </li>
+      <li class="page-item" [class.disabled]="page === pages.length">
+        <button class="page-link" (click)="onPageChange(page + 1)" [disabled]="page === pages.length" aria-label="Siguiente">&raquo;</button>
+      </li>
+    </ul>
+  </nav>
+  <!-- Mensaje si no hay coches -->
+  <div *ngIf="!loading && !error && cars.length === 0" class="alert alert-info text-center" role="alert">
+    <ng-container *ngIf="brand || color || minPrice || maxPrice || horsePower || year; else noCoches">
+      No hay coches que coincidan con los filtros seleccionados.
+    </ng-container>
+    <ng-template #noCoches>
+      No hay coches disponibles en este momento.
+    </ng-template>
+  </div>
+</div>
+<app-footer></app-footer>
